@@ -9,9 +9,11 @@ MENU = {  # словарь: номер пункта -> название
     6: "Удалить",
     7: "Выход",
 }
+FORBIDDEN_CHARS = set('\\/:*?"<>|')  # запрещённые в именах символы
+YES_ANSWERS = {"y", "yes", "д", "да"}
 
 
-def show_menu()
+def show_menu():
     """главное меню"""
     print("\n===Файловый менеджер===")
     for number, text in enumerate(MENU_ITEMS, start=1):
@@ -57,3 +59,21 @@ def ask_number(items, prompt):
         show_error("нет такого номера")
         return None
     return items[int(answer) - 1]
+
+
+def ask_name(prompt):
+    """спрашивает имя новой папки"""
+    name = input(prompt).strip()
+    if not name or name in {".", ".."}:
+        show_error("имя не может быть пустым")
+        return None
+    if FORBIDDEN_CHARS & set(name):
+        show_error("в имени есть запрещённые символы")
+        return None
+    return name
+
+
+def confirm(question):
+    """задает вопрос да/нет."""
+    answer = input(f"{question} (y/n): ").strip().lower()
+    return answer in YES_ANSWERS

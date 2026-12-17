@@ -3,6 +3,7 @@
 from pathlib import Path
 
 SANDBOX_DIR = Path.home() / "fm_sandbox"
+CHUNK_SIZE = 64 * 1024 # размер блока при копировании, 64 КБ
 
 
 def is_inside(path, root):
@@ -24,3 +25,23 @@ def create_folder(parent, name):
     target = parent / name
     target.mkdir()
     return target
+
+
+def copy_file(source, target):
+    """копирует содержимое фала блоками по CHUNK_SIZE байт"""
+    with open(source, "rb") as src, open(target, "wb") as dst:
+        while True:
+            chunk = src.read(CHUNK_SIZE)
+            if not chunk:
+                break
+            dst.write(chunk)
+
+
+def copy_path(source, target, overwrite=False):
+    """копирует файл или папку в target, существующие файлы пропускаются"""
+    if source.is_dir():
+        target.mkdir(exist_ok=True)
+        for child in source.iterdir():
+            copy_path(child, target /child.name, overwrite)
+    elif overwrite or not target.exists():
+        copy_file(source, target)

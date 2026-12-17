@@ -4,6 +4,20 @@ import operations
 import ui
 
 
+def ask_destination(items):
+    """спрашивает номер папки"""
+    folder = ui.ask_number(items, "Номер папки назначения: ")
+    if folder is None:
+        return None
+    if not folder.is_dir():
+        ui.show_error("это файл, а не папка")
+        return None
+    if not operations.is_inside(folder, operations.SANDBOX_DIR):
+        ui.show_error("Назначение вне рабочей папки")
+        return None
+    return folder
+
+
 def main():
     """главный цикл"""
     oprations.SANDBOX_DIR.mkdir(parents=True, exist_ok=True)
@@ -44,7 +58,29 @@ def main():
                 operations.create_folder(current, name)
                 ui.show_message(f"папка «{name}» создана")
 
-            elif choice in {4, 5, 6}:
+            elif choice == 4:
+                source = ui.ask_number(items< "Номер объекта для копирования: ")
+                if source is None:
+                    continue
+                folder = ask_destination(items)
+                if folder is None:
+                    continue
+                target = folder / source.name
+                if target == source:
+                    ui.show_error("источник и назначение совпадают")
+                    continue
+                if source.is_dir() and operations.is_inside(target, source):
+                    ui.show_error("нельзя копировать папку внутрь себя")
+                    continue
+                overwrite = False
+                if target.exists():
+                    overwrite = ui.confirm("Цель существует. Перезаписать?")
+                    if not overwrite:
+                        continue
+                operations.copy_path(source, target, overwrite)
+                ui.show_message(f"скопировано в {target}")
+
+            elif choice in {5, 6}:
                 ui.show_error("операция пока не реализована")
 
             elif choice == 7:

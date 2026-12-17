@@ -34,8 +34,18 @@ def main():
                     continue
                 current = current.parent
 
-            elif choice in {3, 4, 5, 6}:
-                ui.show_error("не добавлено")
+            elif choice == 3:
+                name = ui.ask_name("Имя новой папки: ")
+                if name is None:
+                    continue
+                if (current / name).exists():
+                    ui.show_error("объект с таким именем уже существует")
+                    continue
+                operations.create_folder(current, name)
+                ui.show_message(f"папка «{name}» создана")
+
+            elif choice in {4, 5, 6}:
+                ui.show_error("операция пока не реализована")
 
             elif choice == 7:
                 break

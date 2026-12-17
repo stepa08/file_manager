@@ -16,3 +16,11 @@ def list_directory(current):
              if not item.name.startswith(".")]
     # сортируем: сначала папки (поалфавитно), потом файлы (поалфавитно)
     return sorted(items, key=lambda item: (item.is_file(), item.name.lower()))
+
+
+def create_folder(parent, name):
+    """Создаёт папку name внутри parent, возвращает путь к ней
+    """
+    target = parent / name
+    target.mkdir()
+    return target

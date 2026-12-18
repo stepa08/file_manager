@@ -66,7 +66,7 @@ def main():
                 if folder is None:
                     continue
                 target = folder / source.name
-                if target == source:
+                if target.resolve() == source.resolve():
                     ui.show_error("источник и назначение совпадают")
                     continue
                 if source.is_dir() and operations.is_inside(target, source):
@@ -80,8 +80,17 @@ def main():
                 operations.copy_path(source, target, overwrite)
                 ui.show_message(f"скопировано в {target}")
 
-            elif choice in {5, 6}:
+            elif choice == 5:
                 ui.show_error("операция пока не реализована")
+
+            elif choice == 6:
+                item = ui.ask_number(items, "Номер объекта для удаления: ")
+                if item is None:
+                    continue
+                if not ui.confirm(f"Удплить {item.name} со всем содержимым?")
+                continue
+            operations.delete.path(item)
+            ui.show_message(f"{item.name} удален")
 
             elif choice == 7:
                 break

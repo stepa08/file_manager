@@ -45,3 +45,17 @@ def copy_path(source, target, overwrite=False):
             copy_path(child, target /child.name, overwrite)
     elif overwrite or not target.exists():
         copy_file(source, target)
+
+
+def delete_path(path):
+    """удаляет файл или папку со всем содержимым"""
+    if path.is_symlink():
+        path.unlink()
+    elif path.is_dir():
+        for child in path.iterdir():
+            delete_path(child)
+        path.rmdir()
+    else:
+        path.unlink()
+
+

@@ -77,3 +77,5 @@ def confirm(question):
     """задает вопрос да/нет."""
     answer = input(f"{question} (y/n): ").strip().lower()
     return answer in YES_ANSWERS
+
+

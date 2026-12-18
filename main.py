@@ -81,7 +81,25 @@ def main():
                 ui.show_message(f"скопировано в {target}")
 
             elif choice == 5:
-                ui.show_error("операция пока не реализована")
+                source = ui.ask_number(items, "Номер объекта для перемещения: ")
+                if source is None:
+                    continue
+                folder = ask_destination(items)
+                if folder is None:
+                    continue
+                target = folder / source.name
+                if target.resolve() == source.resolve():
+                    ui.show_error("источник и назначение совпадают")
+                    continue
+                if source.is_dir() and operations.is_inside(target, source):
+                    ui.show_error("нельзя переместить папку внутрь себя")
+                    continue
+                if target.exists():
+                    if not ui.confirm("Цель существует. Перезаписать?"):
+                        continue
+                    operations.delete_path(target)
+                operations.move_path(source, target)
+                ui.show_message(f"перемещено в {target}")
 
             elif choice == 6:
                 item = ui.ask_number(items, "Номер объекта для удаления: ")

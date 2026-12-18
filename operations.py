@@ -59,3 +59,7 @@ def delete_path(path):
         path.unlink()
 
 
+def move_path(source, target):
+    """перемещает файл или папку в target"""
+    source.rename(target)
+    
